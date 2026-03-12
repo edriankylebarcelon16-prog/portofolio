@@ -3,31 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Barcelon</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Tenor+Sans&display=swap" rel="stylesheet">
+    <title>PORTFOLIO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #f5f2ed;
             --ink: #1a1a1a;
             --muted: #5a5a5a;
-        }
+            --soft: #c9c2b7;
+            --panel: #e8e3db;
 
+            --serif: 'Playfair Display', serif;
+            --sans:  'DM Sans', sans-serif;
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            background: var(--bg);
-            color: var(--ink);
-            min-height: 100vh;
-            /* IMPORTANT: no overflow hidden on body */
-            overflow-x: hidden;
-        }
+        body { background: var(--bg); color: var(--ink); min-height: 100vh; overflow-x: hidden; font-family: var(--sans); }
 
         /* ── NAV ── */
         nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 28px 48px;
+            padding: 24px 48px;
             position: fixed;
             top: 0; left: 0; right: 0;
             background: var(--bg);
@@ -35,94 +32,126 @@
             border-bottom: 1px solid var(--ink);
         }
         .logo {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 26px;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            cursor: pointer;
-            transition: font-style 0.35s ease, letter-spacing 0.35s ease;
+            font-family: var(--serif);
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            cursor: default;
+            transition: letter-spacing 0.35s ease;
         }
-        .logo:hover { font-style: italic; letter-spacing: 0.15em; }
-        .nav-links { display: flex; gap: 56px; }
+        .logo:hover { letter-spacing: 0.14em; }
+        .nav-links { display: flex; gap: 48px; }
         nav a {
             text-decoration: none;
-            font-family: 'Tenor Sans', sans-serif;
+            font-family: var(--sans);
             font-size: 12px;
-            color: var(--ink);
+            font-weight: 500;
+            color: var(--muted);
             text-transform: uppercase;
             letter-spacing: 0.18em;
-            transition: color 0.2s ease;
+            transition: color 0.2s, letter-spacing 0.2s;
         }
-        nav a:hover { color: var(--muted); }
+        nav a:hover { color: var(--ink); letter-spacing: 0.28em; }
 
         /* ── SHARED ── */
-        .divider {
-            width: 100%;
-            height: 1px;
-            background: var(--ink);
-            margin-bottom: 36px;
-        }
-        .divider-short {
-            width: 48px;
-            height: 1px;
-            background: var(--muted);
-            margin-bottom: 24px;
-        }
-        .section-greeting {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(38px, 5vw, 60px);
-            font-weight: 300;
+        .divider       { width: 100%; height: 1px; background: var(--ink); margin-bottom: 36px; }
+        .divider-short { width: 480px; height: 1px; background: var(--soft); margin-bottom: 24px; }
+        .section-title {
+            font-family: var(--serif);
+            font-size: clamp(36px, 5vw, 58px);
+            font-weight: 600;
             line-height: 1.1;
             margin-bottom: 24px;
+            letter-spacing: -0.01em;
         }
-        .section-greeting em { font-style: italic; }
+        .section-title em { font-style: italic; font-weight: 400; }
 
         /* ── HOME ── */
         #home {
             min-height: 100vh;
-            display: flex;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
             align-items: center;
-            padding: 0 48px;
+            padding: 100px 48px 64px;
+            gap: 0;
         }
-        .home-content { width: 100%; max-width: 780px; }
+        .home-index {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .home-index-number {
+            font-family: var(--serif);
+            font-size: clamp(110px, 16vw, 200px);
+            font-weight: 700;
+            line-height: 0.85;
+            color: transparent;
+            -webkit-text-stroke: 1px var(--soft);
+            letter-spacing: -0.04em;
+            user-select: none;
+            animation: fadeup 0.8s ease both;
+        }
+        .home-index-label {
+            font-family: var(--sans);
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: 14px;
+            animation: fadeup 0.6s ease 0.1s both;
+        }
+        .home-content {
+            padding-left: 48px;
+            border-left: 1px solid var(--ink);
+            animation: fadeup 0.6s ease 0.2s both;
+        }
         .home-greeting {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(38px, 5vw, 60px);
-            font-weight: 300;
-            line-height: 1.15;
+            font-family: var(--serif);
+            font-size: clamp(15px, 2vw, 22px);
+            font-weight: 400;
+            color: var(--muted);
+            letter-spacing: 0.02em;
+            margin-bottom: 10px;
+        }
+        .home-name {
+            font-family: var(--serif);
+            font-size: clamp(36px, 5.5vw, 70px);
+            font-weight: 700;
+            line-height: 1.0;
+            letter-spacing: -0.02em;
             margin-bottom: 28px;
         }
-        .home-greeting em { font-style: italic; }
-        .name { font-weight: 600; }
-        .home-bio {
-            font-family: 'Tenor Sans', sans-serif;
-            font-size: 14px;
-            line-height: 1.9;
-            color: var(--muted);
-            max-width: 520px;
-            margin-bottom: 40px;
+        .home-name em {
+            font-style: italic;
+            font-weight: 600;
         }
+        .home-bio {
+            font-family: var(--sans);
+            font-size: 14px;
+            font-weight: 300;
+            line-height: 2;
+            color: var(--muted);
+            max-width: 400px;
+            margin-bottom: 40px;
+            padding-left: 16px;
+            border-left: 2px solid var(--soft);
+        }
+        .home-ctas { display: flex; gap: 24px; align-items: center; }
         .home-cta {
-            display: inline-block;
-            font-family: 'Tenor Sans', sans-serif;
+            font-family: var(--sans);
             font-size: 11px;
+            font-weight: 500;
             letter-spacing: 0.22em;
             text-transform: uppercase;
             color: var(--ink);
             text-decoration: none;
-            position: relative;
             padding-bottom: 4px;
+            border-bottom: 1px solid var(--ink);
+            transition: letter-spacing 0.2s, color 0.2s;
         }
-        .home-cta::after {
-            content: '';
-            position: absolute;
-            bottom: 0; left: 0;
-            width: 100%;
-            height: 1px;
-            background: var(--ink);
-            transition: width 0.4s cubic-bezier(0.77, 0, 0.175, 1);
-        }
-        .home-cta:hover::after { width: 0%; }
+        .home-cta:hover { letter-spacing: 0.32em; color: var(--muted); }
+        .home-cta-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--soft); }
 
         /* ── ABOUT ── */
         #about {
@@ -134,107 +163,105 @@
             border-top: 1px solid var(--ink);
         }
         .about-header { margin-bottom: 48px; }
-        .about-body {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 64px;
-            align-items: start;
-        }
-        .about-image-wrap {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding-top: 16px;
-        }
+        .about-body { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+        .about-image-wrap { display: flex; justify-content: center; padding-top: 16px; }
         .about-image-wrap img {
-            width: 360px;
-            height: 360px;
+            width: 340px; height: 340px;
             object-fit: cover;
-            display: block;
             border-radius: 50%;
-            filter: grayscale(20%);
+            filter: grayscale(30%);
             border: 1px solid var(--ink);
+            transition: transform 0.4s ease, filter 0.4s ease;
         }
+        .about-image-wrap img:hover { filter: none; transform: scale(1.07); }
         .about-text { padding-top: 8px; }
         .about-bio {
-            font-family: 'Tenor Sans', sans-serif;
-            font-size: 14px;
+            font-family: var(--sans);
+            font-size: 18px;
+            font-weight: 300;
             line-height: 1.9;
             color: var(--muted);
-            margin-bottom: 36px;
+            margin-bottom: 32px;
         }
-        .about-stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-        }
+        .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
         .stat-label {
-            font-family: 'Tenor Sans', sans-serif;
-            font-size: 10px;
-            letter-spacing: 0.2em;
+            font-family: var(--sans);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.18em;
             text-transform: uppercase;
             color: var(--muted);
         }
 
-        /* ── WORKS ── */
-        #works {
-            padding: 100px 0 80px;
-            border-top: 1px solid var(--ink);
+        /* ── SCROLL SECTIONS ── */
+        .scroll-section { padding: 100px 0 80px; border-top: 1px solid var(--ink); }
+        .scroll-section-header { padding: 0 48px; margin-bottom: 48px; }
+        .section-sublabel {
+            font-family: var(--sans);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 20px;
         }
-        .works-header {
+        .scroll-group-label {
             padding: 0 48px;
-            margin-bottom: 48px;
-        }
-
-        .works-scroll {
+            margin: 52px 0 20px;
+            font-family: var(--sans);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--muted);
             display: flex;
-            flex-direction: row;
-            overflow-x: auto;
-            overflow-y: visible;
-            gap: 3px;
-            /* must NOT have overflow hidden anywhere above this */
-            -webkit-overflow-scrolling: touch;
+            align-items: center;
+            gap: 16px;
         }
-
-        .work-card {
-            /* fixed width wider than viewport so it MUST overflow */
+        .scroll-group-label::after { content: ''; flex: 1; height: 1px; background: #d0cbc4; }
+        .scroll-track { display: flex; overflow-x: auto; gap: 3px; -webkit-overflow-scrolling: touch; }
+        .scroll-card {
             flex: 0 0 75vw;
             height: 550px;
             overflow: hidden;
+            position: relative;
+            background: var(--panel);
+            box-shadow: inset 0 0 0 2px var(--soft), inset 0 0 0 8px var(--panel), inset 0 0 0 10px var(--soft);
+            transition: box-shadow 0.5s ease;
         }
-        .work-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
+        .scroll-card:hover {
+            box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 8px var(--panel), inset 0 0 0 10px var(--ink);
         }
+        .scroll-card img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+            filter: grayscale(40%);
+            transition: transform 0.5s ease, filter 0.4s ease;
+        }
+        .scroll-card:hover img { filter: none; transform: scale(0.75); object-fit: contain;}
 
         /* ── CONTACT ── */
-        #contact {
-            padding: 80px 48px;
-            border-top: 1px solid var(--ink);
-        }
+        #contact { padding: 80px 48px; border-top: 1px solid var(--ink); }
         .contact-header { margin-bottom: 40px; }
-
         .contact-list { display: flex; flex-direction: column; }
         .contact-row {
-            display: flex;
-            align-items: baseline;
-            gap: 24px;
+            display: flex; align-items: baseline; gap: 24px;
             padding: 18px 0;
             border-bottom: 1px solid #d0cbc4;
+            transition: padding-left 0.3s ease;
         }
         .contact-row:first-child { border-top: 1px solid #d0cbc4; }
+        .contact-row:hover { padding-left: 10px; }
         .contact-row-label {
-            font-family: 'Tenor Sans', sans-serif;
+            font-family: var(--sans);
             font-size: 11px;
+            font-weight: 500;
             letter-spacing: 0.22em;
             text-transform: uppercase;
             color: var(--muted);
             min-width: 140px;
         }
         .contact-row-value {
-            font-family: 'Cormorant Garamond', serif;
+            font-family: var(--serif);
             font-size: 20px;
             font-style: italic;
             color: var(--ink);
@@ -249,53 +276,24 @@
             justify-content: space-between;
             align-items: center;
         }
-        .footer-name {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 14px;
-            font-style: italic;
-            color: var(--muted);
-        }
         .footer-copy {
-            font-family: 'Tenor Sans', sans-serif;
+            font-family: var(--sans);
             font-size: 10px;
+            font-weight: 500;
             letter-spacing: 0.18em;
             text-transform: uppercase;
             color: var(--muted);
         }
-        /* HOME fade in on load */
-@keyframes fadeup {
-    from { opacity: 0; transform: translateY(20px); }
-    to   { opacity: 1; transform: translateY(0); }
-}
-.divider        { animation: fadeup 0.6s ease both; }
-.home-greeting  { animation: fadeup 0.6s ease 0.15s both; }
-.home-bio       { animation: fadeup 0.6s ease 0.25s both; }
-.divider-short  { animation: fadeup 0.6s ease 0.35s both; }
-.home-cta       { animation: fadeup 0.6s ease 0.45s both; }
 
-/* WORK CARD hover */
-.work-card img {
-    transition: opacity 0.3s ease;
-}
-.work-card:hover img {
-    opacity: 0.75;
-}
-
-/* CONTACT ROW hover */
-.contact-row {
-    transition: padding-left 0.3s ease;
-}
-.contact-row:hover {
-    padding-left: 10px;
-}
-
-/* ABOUT IMAGE hover */
-.about-image-wrap img {
-    transition: opacity 0.3s ease;
-}
-.about-image-wrap img:hover {
-    opacity: 0.85;
-}
+        /* ── ANIMATIONS ── */
+        @keyframes fadeup {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .home-index-number { animation: fadeup 0.8s ease both; }
+        .home-index-label  { animation: fadeup 0.6s ease 0.1s both; }
+        .home-content      { animation: fadeup 0.6s ease 0.2s both; }
+        .divider           { animation: fadeup 0.6s ease both; }
     </style>
 </head>
 <body>
@@ -306,6 +304,9 @@
             <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#works">Works</a>
+            <a href="#certificates">Certificates</a>
+            <a href="#achievements">Achievements</a>
+            <a href="#gallery">Gallery</a>
             <a href="#contact">Contact</a>
         </div>
     </nav>
@@ -313,22 +314,21 @@
     <!-- HOME -->
     <section id="home">
         <div class="home-content">
-            <div class="divider"></div>
-            <h1 class="home-greeting">
-                Hello, I am <em><span class="name">Edrian Kyle Barcelon.</span></em>
-            </h1>
-            <p class="home-bio">
-                Welcome to my website!
-            </p>
-            <div class="divider-short"></div>
-            <a href="#works" class="home-cta">Works</a>
+            <p class="home-greeting">Hello, I am</p>
+            <h1 class="home-name"><em>Edrian Kyle Barcelon.</em></h1>
+            <p class="home-bio">Welcome to my website!</p>
+            <div class="home-ctas">
+                <a href="#works" class="home-cta">Works</a>
+                <div class="home-cta-dot"></div>
+                <a href="#contact" class="home-cta">Contact</a>
+            </div>
         </div>
     </section>
 
     <!-- ABOUT -->
     <section id="about">
         <div class="about-header">
-            <h2 class="section-greeting">ABOUT ME</h2>
+            <h2 class="section-title">ABOUT ME</h2>
             <div class="divider"></div>
         </div>
         <div class="about-body">
@@ -336,56 +336,94 @@
                 <img src="https://i.imgur.com/KfAl0Ko.jpeg" alt="Edrian Kyle Barcelon">
             </div>
             <div class="about-text">
-                <p class="about-bio">
-                    I am a student and I have a dream to become a professional programmer. I am very passionate about coding so I can create something wonderful.
-                </p>
-                <p class="about-bio">
-                    Currently learning and growing every day from writing my first lines of HTML
-                    to making my website. I enjoy every moment create this.
-                </p>
+                <p class="about-bio">I am a student and I have a dream to become a professional programmer. I am very passionate about coding so I can create something wonderful.</p>
+                <p class="about-bio">Currently learning and growing every day from writing my first lines of HTML to making my website. I enjoy every moment of creating something.</p>
                 <div class="divider-short"></div>
                 <div class="about-stats">
-                    <div class="stat-item">
-                        <div class="stat-label">SHS in San Nicholas III</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-label">ICT Programming</div>
-                    </div>
+                    <div class="stat-item"><div class="stat-label">SHS in San Nicholas III</div></div>
+                    <div class="stat-item"><div class="stat-label">ICT Programming</div></div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- WORKS -->
-    <section id="works">
-        <div class="works-header">
-            <h2 class="section-greeting">WORKS</h2>
+    <section id="works" class="scroll-section">
+        <div class="scroll-section-header">
+            <h2 class="section-title">WORKS</h2>
             <div class="divider"></div>
         </div>
-        <div class="works-scroll">
-            <div class="work-card"><img src="https://i.imgur.com/cPW04RT.png" alt="Project 1"></div>
-            <div class="work-card"><img src="https://i.imgur.com/2T0WKd0.png" alt="Project 2"></div>
-            <div class="work-card"><img src="https://i.imgur.com/y2Rducy.png" alt="Project 3"></div>
-            <div class="work-card"><img src="https://i.imgur.com/CvXaMJ5.png" alt="Project 4"></div>
-            <div class="work-card"><img src="https://i.imgur.com/QpM4b5x.png" alt="Project 5"></div>
-            <div class="work-card"><img src="https://i.imgur.com/nCtkmZ9.png" alt="Project 6"></div>
-            <div class="work-card"><img src="https://i.imgur.com/pG0Szq7.png" alt="Project 7"></div>
-            <div class="work-card"><img src="https://i.imgur.com/B4mwjL0.png" alt="Project 8"></div>
-            <div class="work-card"><img src="https://i.imgur.com/Yy9yfoi.png" alt="Project 9"></div>
-            <div class="work-card"><img src="https://i.imgur.com/ko6yQLM.png" alt="Project 10"></div>
+        <div class="scroll-track">
+            <div class="scroll-card"><img src="https://i.imgur.com/cPW04RT.png" alt="Work 1"></div>
+            <div class="scroll-card"><img src="https://i.imgur.com/2T0WKd0.png" alt="Work 2"></div>
+            <div class="scroll-card"><img src="https://i.imgur.com/y2Rducy.png" alt="Work 3"></div>
+            <div class="scroll-card"><img src="https://i.imgur.com/CvXaMJ5.png" alt="Work 4"></div>
+            <div class="scroll-card"><img src="https://i.imgur.com/QpM4b5x.png" alt="Work 5"></div>
+            <div class="scroll-card"><img src="https://i.imgur.com/nCtkmZ9.png" alt="Work 6"></div>
+            <div class="scroll-card"><img src="https://i.imgur.com/pG0Szq7.png" alt="Work 7"></div>
+            <div class="scroll-card"><img src="https://i.imgur.com/B4mwjL0.png" alt="Work 8"></div>
+            <div class="scroll-card"><img src="https://i.imgur.com/Yy9yfoi.png" alt="Work 9"></div>
+            <div class="scroll-card"><img src="https://i.imgur.com/ko6yQLM.png" alt="Work 10"></div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section id="certificates" class="scroll-section">
+        <div class="scroll-section-header">
+            <h2 class="section-title">CERTIFICATES</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="scroll-track">
+            <div class="scroll-card"><img src="https://i.imgur.com/rEtCK7B.jpeg" alt="Certificate 1"></div>
+            <div class="scroll-card"><img src="https://i.imgur.com/hu89ohI.jpeg" alt="Certificate 2"></div>
+            <div class="scroll-card"><img src="https://i.imgur.com/p4wXD0l.jpeg" alt="Certificate 3"></div>
+            <div class="scroll-card"><img src="https://i.imgur.com/4hcZJh2.jpeg" alt="Certificate 4"></div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements" class="scroll-section">
+        <div class="scroll-section-header">
+            <h2 class="section-title">ACHIEVEMENTS</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="scroll-track">
+            <div class="scroll-card"><img src="https://i.imgur.com/aPsrfli.jpeg" alt="Achievement 1"></div>
+            <div class="scroll-card"><img src="https://i.imgur.com/PiXgaeQ.jpeg" alt="Achievement 2"></div>
+            <div class="scroll-card"><img src="https://i.imgur.com/krTnnDM.jpeg" alt="Achievement 3"></div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="scroll-section">
+        <div class="scroll-section-header">
+            <h2 class="section-title"><em>GALLERY</em></h2>
+            <div class="divider"></div>
+        </div>
+        <div class="scroll-track">
+            <div class="scroll-card"><img src="https://i.imgur.com/Ud8mbhL.jpeg" alt="Gallery 1"></div>
+            <div class="scroll-card"><img src="https://i.imgur.com/PZS88pY.jpeg" alt="Gallery 2"></div>
+            <div class="scroll-card"><img src="https://i.imgur.com/M3JDxHK.jpeg" alt="Gallery 3"></div>
+            <div class="scroll-card"><img src="https://i.imgur.com/keBuX3J.jpeg" alt="Gallery 4"></div>
+            <div class="scroll-card"><img src="https://i.imgur.com/1I3JiYM.jpeg" alt="Gallery 5"></div>
+            <div class="scroll-card"><img src="https://i.imgur.com/EPzqiNZ.jpeg" alt="Gallery 6"></div>
+            <div class="scroll-card"><img src="https://i.imgur.com/cxIqq8L.jpeg" alt="Gallery 7"></div>
+            <div class="scroll-card"><img src="https://i.imgur.com/5zFnvb2.jpeg" alt="Gallery 8"></div>
+            <div class="scroll-card"><img src="https://i.imgur.com/ZlZYoSt.jpeg" alt="Gallery 9"></div>
+            <div class="scroll-card"><img src="https://i.imgur.com/vXZvyaq.jpeg" alt="Gallery 10"></div>
         </div>
     </section>
 
     <!-- CONTACT -->
     <section id="contact">
         <div class="contact-header">
-            <h2 class="section-greeting">GET IN <em>TOUCH.</em></h2>
+            <h2 class="section-title">GET IN <em>TOUCH.</em></h2>
             <div class="divider"></div>
         </div>
         <div class="contact-list">
             <div class="contact-row">
                 <span class="contact-row-label">Email</span>
-                <a href="mailto:yourmail@email.com" class="contact-row-value">edrianbarcelon1@email.com</a>
+                <a href="mailto:Edriankylebarcelon16@gmail.com" class="contact-row-value">Edriankylebarcelon16@gmail.com</a>
             </div>
             <div class="contact-row">
                 <span class="contact-row-label">Facebook</span>
@@ -393,13 +431,13 @@
             </div>
             <div class="contact-row">
                 <span class="contact-row-label">Contact Number</span>
-                <a href="tel:+639000000000" class="contact-row-value">09753949784</a>
+                <a href="tel:+639937725479" class="contact-row-value">09937725479</a>
             </div>
         </div>
     </section>
 
     <footer>
-        <span class="footer-name"></span>
+        <span></span>
         <span class="footer-copy">BARCELON © 2025 — All rights reserved</span>
     </footer>
 
