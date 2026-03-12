@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barcelon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Tenor+Sans&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f5f2ed;
+            --ink: #1a1a1a;
+            --muted: #5a5a5a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            min-height: 100vh;
+            /* IMPORTANT: no overflow hidden on body */
+            overflow-x: hidden;
+        }
+
+        /* ── NAV ── */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 48px;
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            background: var(--bg);
+            z-index: 100;
+            border-bottom: 1px solid var(--ink);
+        }
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            transition: font-style 0.35s ease, letter-spacing 0.35s ease;
+        }
+        .logo:hover { font-style: italic; letter-spacing: 0.15em; }
+        .nav-links { display: flex; gap: 56px; }
+        nav a {
+            text-decoration: none;
+            font-family: 'Tenor Sans', sans-serif;
+            font-size: 12px;
+            color: var(--ink);
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            transition: color 0.2s ease;
+        }
+        nav a:hover { color: var(--muted); }
+
+        /* ── SHARED ── */
+        .divider {
+            width: 100%;
+            height: 1px;
+            background: var(--ink);
+            margin-bottom: 36px;
+        }
+        .divider-short {
+            width: 48px;
+            height: 1px;
+            background: var(--muted);
+            margin-bottom: 24px;
+        }
+        .section-greeting {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(38px, 5vw, 60px);
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+        .section-greeting em { font-style: italic; }
+
+        /* ── HOME ── */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 48px;
+        }
+        .home-content { width: 100%; max-width: 780px; }
+        .home-greeting {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(38px, 5vw, 60px);
+            font-weight: 300;
+            line-height: 1.15;
+            margin-bottom: 28px;
+        }
+        .home-greeting em { font-style: italic; }
+        .name { font-weight: 600; }
+        .home-bio {
+            font-family: 'Tenor Sans', sans-serif;
+            font-size: 14px;
+            line-height: 1.9;
+            color: var(--muted);
+            max-width: 520px;
+            margin-bottom: 40px;
+        }
+        .home-cta {
+            display: inline-block;
+            font-family: 'Tenor Sans', sans-serif;
+            font-size: 11px;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--ink);
+            text-decoration: none;
+            position: relative;
+            padding-bottom: 4px;
+        }
+        .home-cta::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--ink);
+            transition: width 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .home-cta:hover::after { width: 0%; }
+
+        /* ── ABOUT ── */
+        #about {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 100px 48px 80px;
+            border-top: 1px solid var(--ink);
+        }
+        .about-header { margin-bottom: 48px; }
+        .about-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: start;
+        }
+        .about-image-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 16px;
+        }
+        .about-image-wrap img {
+            width: 360px;
+            height: 360px;
+            object-fit: cover;
+            display: block;
+            border-radius: 50%;
+            filter: grayscale(20%);
+            border: 1px solid var(--ink);
+        }
+        .about-text { padding-top: 8px; }
+        .about-bio {
+            font-family: 'Tenor Sans', sans-serif;
+            font-size: 14px;
+            line-height: 1.9;
+            color: var(--muted);
+            margin-bottom: 36px;
+        }
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .stat-label {
+            font-family: 'Tenor Sans', sans-serif;
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* ── WORKS ── */
+        #works {
+            padding: 100px 0 80px;
+            border-top: 1px solid var(--ink);
+        }
+        .works-header {
+            padding: 0 48px;
+            margin-bottom: 48px;
+        }
+
+        .works-scroll {
+            display: flex;
+            flex-direction: row;
+            overflow-x: auto;
+            overflow-y: visible;
+            gap: 3px;
+            /* must NOT have overflow hidden anywhere above this */
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .work-card {
+            /* fixed width wider than viewport so it MUST overflow */
+            flex: 0 0 75vw;
+            height: 550px;
+            overflow: hidden;
+        }
+        .work-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ── CONTACT ── */
+        #contact {
+            padding: 80px 48px;
+            border-top: 1px solid var(--ink);
+        }
+        .contact-header { margin-bottom: 40px; }
+
+        .contact-list { display: flex; flex-direction: column; }
+        .contact-row {
+            display: flex;
+            align-items: baseline;
+            gap: 24px;
+            padding: 18px 0;
+            border-bottom: 1px solid #d0cbc4;
+        }
+        .contact-row:first-child { border-top: 1px solid #d0cbc4; }
+        .contact-row-label {
+            font-family: 'Tenor Sans', sans-serif;
+            font-size: 11px;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--muted);
+            min-width: 140px;
+        }
+        .contact-row-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-style: italic;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            border-top: 1px solid var(--ink);
+            padding: 24px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .footer-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14px;
+            font-style: italic;
+            color: var(--muted);
+        }
+        .footer-copy {
+            font-family: 'Tenor Sans', sans-serif;
+            font-size: 10px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        /* HOME fade in on load */
+@keyframes fadeup {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.divider        { animation: fadeup 0.6s ease both; }
+.home-greeting  { animation: fadeup 0.6s ease 0.15s both; }
+.home-bio       { animation: fadeup 0.6s ease 0.25s both; }
+.divider-short  { animation: fadeup 0.6s ease 0.35s both; }
+.home-cta       { animation: fadeup 0.6s ease 0.45s both; }
+
+/* WORK CARD hover */
+.work-card img {
+    transition: opacity 0.3s ease;
+}
+.work-card:hover img {
+    opacity: 0.75;
+}
+
+/* CONTACT ROW hover */
+.contact-row {
+    transition: padding-left 0.3s ease;
+}
+.contact-row:hover {
+    padding-left: 10px;
+}
+
+/* ABOUT IMAGE hover */
+.about-image-wrap img {
+    transition: opacity 0.3s ease;
+}
+.about-image-wrap img:hover {
+    opacity: 0.85;
+}
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">BARCELON</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#works">Works</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- HOME -->
+    <section id="home">
+        <div class="home-content">
+            <div class="divider"></div>
+            <h1 class="home-greeting">
+                Hello, I am <em><span class="name">Edrian Kyle Barcelon.</span></em>
+            </h1>
+            <p class="home-bio">
+                Welcome to my website!
+            </p>
+            <div class="divider-short"></div>
+            <a href="#works" class="home-cta">Works</a>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="about-header">
+            <h2 class="section-greeting">ABOUT ME</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="about-body">
+            <div class="about-image-wrap">
+                <img src="https://i.imgur.com/KfAl0Ko.jpeg" alt="Edrian Kyle Barcelon">
+            </div>
+            <div class="about-text">
+                <p class="about-bio">
+                    I am a student and I have a dream to become a professional programmer. I am very passionate about coding so I can create something wonderful.
+                </p>
+                <p class="about-bio">
+                    Currently learning and growing every day from writing my first lines of HTML
+                    to making my website. I enjoy every moment create this.
+                </p>
+                <div class="divider-short"></div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <div class="stat-label">SHS in San Nicholas III</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">ICT Programming</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORKS -->
+    <section id="works">
+        <div class="works-header">
+            <h2 class="section-greeting">WORKS</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="works-scroll">
+            <div class="work-card"><img src="https://i.imgur.com/cPW04RT.png" alt="Project 1"></div>
+            <div class="work-card"><img src="https://i.imgur.com/2T0WKd0.png" alt="Project 2"></div>
+            <div class="work-card"><img src="https://i.imgur.com/y2Rducy.png" alt="Project 3"></div>
+            <div class="work-card"><img src="https://i.imgur.com/CvXaMJ5.png" alt="Project 4"></div>
+            <div class="work-card"><img src="https://i.imgur.com/QpM4b5x.png" alt="Project 5"></div>
+            <div class="work-card"><img src="https://i.imgur.com/nCtkmZ9.png" alt="Project 6"></div>
+            <div class="work-card"><img src="https://i.imgur.com/pG0Szq7.png" alt="Project 7"></div>
+            <div class="work-card"><img src="https://i.imgur.com/B4mwjL0.png" alt="Project 8"></div>
+            <div class="work-card"><img src="https://i.imgur.com/Yy9yfoi.png" alt="Project 9"></div>
+            <div class="work-card"><img src="https://i.imgur.com/ko6yQLM.png" alt="Project 10"></div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="contact-header">
+            <h2 class="section-greeting">GET IN <em>TOUCH.</em></h2>
+            <div class="divider"></div>
+        </div>
+        <div class="contact-list">
+            <div class="contact-row">
+                <span class="contact-row-label">Email</span>
+                <a href="mailto:yourmail@email.com" class="contact-row-value">edrianbarcelon1@email.com</a>
+            </div>
+            <div class="contact-row">
+                <span class="contact-row-label">Facebook</span>
+                <a href="#" class="contact-row-value">Edrian Kyle Barcelon</a>
+            </div>
+            <div class="contact-row">
+                <span class="contact-row-label">Contact Number</span>
+                <a href="tel:+639000000000" class="contact-row-value">09753949784</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <span class="footer-name"></span>
+        <span class="footer-copy">BARCELON © 2025 — All rights reserved</span>
+    </footer>
+
+</body>
+</html>
